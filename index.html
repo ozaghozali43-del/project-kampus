@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <title>KAMPUSAI – Smart Student Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a class="skip" href="#main">Lewati ke konten</a>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div id="live" class="sr" aria-live="polite" role="status"></div>
+    <div id="loadbar" class="loadbar" aria-hidden="true"></div>
+
+    <!-- SETUP: hubungkan ke Supabase (tersimpan di browser ini) -->
+    <main id="v-setup" class="center hide">
+        <div class="panel narrow ap">
+            <h2>Hubungkan ke Supabase</h2>
+            <p class="mut sm" id="setup-msg"></p>
+            <label for="s-url">Project URL</label><input id="s-url" placeholder="https://kodeproyek.supabase.co"
+                autocomplete="off" spellcheck="false">
+            <label for="s-key">Kunci anon (eyJ...) atau publishable</label><input id="s-key" placeholder="eyJhbGciOi..."
+                autocomplete="off" spellcheck="false">
+            <div class="err" id="s-err" role="alert"></div>
+            <button class="btn w" data-a="savecfg" style="margin-top:6px">Simpan dan mulai</button>
+            <p class="mut sm" style="margin-top:12px">Kunci ini memang publik dan hanya disimpan di browser ini. Jangan
+                tempel kunci <b>secret</b> atau <b>service_role</b>.</p>
+        </div>
+    </main>
+
+    <!-- LANDING -->
+    <main id="v-landing" class="hero hide">
+        <h1>Satu tempat untuk seluruh kebutuhan kuliahmu.</h1>
+        <p>Belajar, atur jadwal, kelola tugas, catat keuangan, dan susun dokumen dalam satu platform yang rapi, cepat,
+            dan nyaman.</p>
+        <div class="cta"><a class="btn big" href="#daftar">Buat akun gratis</a><a class="btn g big"
+                href="#masuk">Masuk</a></div>
+    </main>
+
+    <!-- AUTH -->
+    <main id="v-auth" class="center hide">
+        <div class="panel narrow ap">
+            <div class="seg full" role="tablist"><button id="t-login" role="tab" data-a="mode"
+                    data-mode="login">Masuk</button><button id="t-register" role="tab" data-a="mode"
+                    data-mode="register">Daftar</button></div>
+            <h2 id="a-title" class="mt"></h2>
+            <p class="mut sm" id="a-sub"></p>
+            <div id="f-name"><label for="a-name">Nama lengkap</label><input id="a-name" autocomplete="name"
+                    maxlength="120"></div>
+            <label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email" inputmode="email"
+                placeholder="nama@kampus.ac.id">
+            <label for="a-pass">Kata sandi</label><input id="a-pass" type="password" minlength="6"
+                autocomplete="current-password">
+            <div class="err" id="a-err" role="alert"></div>
+            <button class="btn w" id="a-go" data-a="submit"></button>
+            <p class="center-t"><button class="lnk" id="a-forgot" data-a="forgot">Lupa kata sandi?</button></p>
+            <p class="center-t"><a href="#" class="sm mut">← Kembali ke beranda</a></p>
+        </div>
+    </main>
+
+    <!-- APP -->
+    <div id="v-app" class="app hide">
+        <a class="mark" href="#dashboard" aria-label="Dashboard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 10 12 5 2 10l10 5 10-5z" />
+                <path d="M6 12v5c3 2 9 2 12 0v-5" />
+            </svg></a>
+        <nav class="side" id="side" aria-label="Navigasi utama"></nav>
+        <div class="top">
+            <div class="acw" id="acct"></div>
+        </div>
+        <div class="main" id="main" tabindex="-1">
+            <div class="ph">
+                <h1 id="ptitle"></h1>
+                <p id="psub"></p>
+            </div>
+            <div class="sheet">
+                <div id="page"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="mback hide" role="presentation">
+        <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="m-title">
+            <div class="mh">
+                <h3 id="m-title"></h3><button class="x" data-a="mclose" aria-label="Tutup"><svg class="i"
+                        viewBox="0 0 24 24">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg></button>
+            </div>
+            <div class="mbody" id="m-body"></div>
+            <div class="mf" id="m-foot"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
